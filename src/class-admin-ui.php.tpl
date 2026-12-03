@@ -326,10 +326,15 @@ class __PHP_CLASS__ {
 				array(
 					'slug' => $this->slug,
 					'i18n' => array(
-						'copied'    => __( 'Klassenname kopiert.', '__TEXT_DOMAIN__' ),
-						'noticeOne' => __( '1 Nachricht', '__TEXT_DOMAIN__' ),
+						'copied'     => __( 'Klassenname kopiert.', '__TEXT_DOMAIN__' ),
+						'noticeOne'  => __( '1 Nachricht', '__TEXT_DOMAIN__' ),
 						/* translators: %d: number of admin notices */
 						'noticeMany' => __( '%d Nachrichten', '__TEXT_DOMAIN__' ),
+						'save'       => __( 'Speichern', '__TEXT_DOMAIN__' ),
+						'saving'     => __( 'Wird gespeichert …', '__TEXT_DOMAIN__' ),
+						'saved'      => __( 'Gespeichert', '__TEXT_DOMAIN__' ),
+						'saveError'  => __( 'Fehler beim Speichern.', '__TEXT_DOMAIN__' ),
+						'saveNoForm' => __( 'Kein Formular gefunden.', '__TEXT_DOMAIN__' ),
 					),
 				)
 			);
@@ -395,24 +400,102 @@ class __PHP_CLASS__ {
 	}
 
 	/**
-	 * Inline notice.
+	 * Inline-Hinweis (neutral; nur error ist dezent rötlich).
 	 *
-	 * @param string $type    info|success|warning|error.
-	 * @param string $title   Optional title.
-	 * @param string $message Message.
+	 * Markup: notice > icon? + main (title/text) + actions?
+	 * Aktionen als Buttons rechts, keine Textlinks mitten im Satz.
+	 *
+	 * @param string               $type    info|success|warning|error (optisch nur error hervorgehoben).
+	 * @param string               $message Nachricht.
+	 * @param string               $title   Optionaler Titel.
+	 * @param array<int, array{label:string, href?:string, attrs?:array<string,string>, variant?:string}> $actions Optionale Aktionen rechts.
+	 * @param string               $icon    Optional: info|radar|none.
 	 */
-	public function notice( string $type, string $message, string $title = '' ): void {
+	public function notice( string $type, string $message, string $title = '', array $actions = array(), string $icon = 'info' ): void {
 		$allowed = array( 'info', 'success', 'warning', 'error' );
 		if ( ! in_array( $type, $allowed, true ) ) {
 			$type = 'info';
 		}
 
 		echo '<div class="' . esc_attr( $this->cls( 'notice', $type ) ) . '" role="status">';
+
+		if ( 'none' !== $icon && '' !== $icon ) {
+			echo '<span class="' . esc_attr( $this->cls( 'notice__icon' ) ) . '" aria-hidden="true">';
+			echo $this->notice_icon_svg( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			echo '</span>';
+		}
+
+		echo '<div class="' . esc_attr( $this->cls( 'notice__main' ) ) . '">';
 		if ( '' !== $title ) {
 			echo '<p class="' . esc_attr( $this->cls( 'notice__title' ) ) . '">' . esc_html( $title ) . '</p>';
 		}
 		echo '<p class="' . esc_attr( $this->cls( 'notice__text' ) ) . '">' . esc_html( $message ) . '</p>';
 		echo '</div>';
+
+		if ( $actions ) {
+			echo '<div class="' . esc_attr( $this->cls( 'notice__actions' ) ) . '">';
+			foreach ( $actions as $action ) {
+				if ( ! is_array( $action ) || empty( $action['label'] ) ) {
+					continue;
+				}
+				$label   = (string) $action['label'];
+				$href    = isset( $action['href'] ) ? (string) $action['href'] : '';
+				$variant = isset( $action['variant'] ) ? (string) $action['variant'] : 'secondary';
+				$attrs   = isset( $action['attrs'] ) && is_array( $action['attrs'] ) ? $action['attrs'] : array();
+				$this->action_control( $label, $variant, $href, $attrs );
+			}
+			echo '</div>';
+		}
+
+		echo '</div>';
+	}
+
+	/**
+	 * Kleines Hinweis-Icon (SVG).
+	 *
+	 * @param string $icon info|radar.
+	 */
+	private function notice_icon_svg( string $icon ): string {
+		if ( 'radar' === $icon ) {
+			return '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L15.2 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+		}
+		return '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.25" r="1" fill="currentColor"/></svg>';
+	}
+
+	/**
+	 * Button oder Link für Notice-/Promo-Aktionen.
+	 *
+	 * @param string               $label   Beschriftung.
+	 * @param string               $variant primary|secondary|ghost|danger.
+	 * @param string               $href    Optional URL.
+	 * @param array<string,string> $attrs   Zusätzliche Attribute.
+	 */
+	private function action_control( string $label, string $variant, string $href = '', array $attrs = array() ): void {
+		$allowed = array( 'primary', 'secondary', 'ghost', 'danger' );
+		if ( ! in_array( $variant, $allowed, true ) ) {
+			$variant = 'secondary';
+		}
+		$class = $this->cls( 'btn', $variant );
+		$extra = '';
+		foreach ( $attrs as $name => $value ) {
+			$extra .= ' ' . sanitize_key( (string) $name ) . '="' . esc_attr( (string) $value ) . '"';
+		}
+		if ( '' !== $href ) {
+			printf(
+				'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
+				esc_attr( $class ),
+				esc_url( $href ),
+				$extra, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+				esc_html( $label )
+			);
+			return;
+		}
+		printf(
+			'<button type="button" class="%1$s"%2$s>%3$s</button>',
+			esc_attr( $class ),
+			$extra, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+			esc_html( $label )
+		);
 	}
 
 	/**
@@ -583,27 +666,98 @@ class __PHP_CLASS__ {
 	}
 
 
+
 	/**
-	 * Ruhiger Tool-Hinweis (z. B. Scanner auf wiedenroth.tech). Ersetzt auffällige CTA-Banner.
+	 * Markiert ein Einstellungsformular für die Speichern-Leiste.
+	 * Mehrere Formulare pro Tab: eine Leiste speichert alle data-wt-save-Formulare nacheinander.
 	 *
-	 * @param string $message Hinweistext.
-	 * @param string $url     Link-Ziel.
-	 * @param string $label   Link-Beschriftung.
+	 * @param string $form_id           Formular-ID (ohne #).
+	 * @param bool   $reload_on_save    Nach Erfolg neu laden (z. B. Modul-Schalter).
 	 */
-	public function promo( string $message, string $url, string $label = '' ): void {
+	public function mark_save_form( string $form_id, bool $reload_on_save = false ): void {
+		echo ' id="' . esc_attr( $form_id ) . '" data-wt-save="1"';
+		if ( $reload_on_save ) {
+			echo ' data-wt-reload-on-save="1"';
+		}
+	}
+
+	/**
+	 * Fixierte Speichern-Leiste (mittig unten). Nur auf Tabs mit speicherbaren Einstellungen ausgeben.
+	 * Entscheidung: eine Leiste speichert alle form[data-wt-save] im App-Root nacheinander.
+	 *
+	 * Einbindung:
+	 *   <form method="post" action="..." <?php $ui->mark_save_form( 'mein-formular' ); ?>>
+	 *   <?php $ui->render_save_bar( 'mein-formular', __( 'Speichern', '…' ) ); ?>
+	 *
+	 * @param string $form_id Primäres Formular (Dokumentation / Fallback-Bezug).
+	 * @param string $label   Button-Text.
+	 */
+	public function render_save_bar( string $form_id, string $label = '' ): void {
+		if ( '' === $label ) {
+			$label = __( 'Speichern', '__TEXT_DOMAIN__' );
+		}
+
+		echo '<div class="' . esc_attr( $this->cls( 'savebar' ) ) . '" data-wt-savebar data-wt-save-form="' . esc_attr( $form_id ) . '">';
+		echo '<div class="' . esc_attr( $this->cls( 'savebar__panel' ) ) . '">';
+		echo '<p class="' . esc_attr( $this->cls( 'savebar__status' ) ) . '" data-wt-savebar-status role="status" aria-live="polite"></p>';
+		echo '<button type="button" class="' . esc_attr( $this->cls( 'btn', 'primary' ) . ' ' . $this->cls( 'savebar__btn' ) ) . '" data-wt-savebar-submit disabled>';
+		echo '<span data-wt-savebar-label>' . esc_html( $label ) . '</span>';
+		echo '<span class="' . esc_attr( $this->cls( 'savebar__spinner' ) ) . '" aria-hidden="true"></span>';
+		echo '</button>';
+		echo '</div></div>';
+	}
+
+	/**
+	 * Tool-Promo (Scanner/externe Tools): kompakte CTA-Zeile, getrennt von Notice.
+	 * Höhe ca. 56 bis 64px, Akzentfläche und Icon in Markenorange, Button rechts.
+	 * Kein linker Farbbalken, kein Warngelb.
+	 *
+	 * @param string               $message Hinweistext (eine bis zwei Zeilen).
+	 * @param string               $url     Optionaler Link als Aktion rechts.
+	 * @param string               $label   Button-Beschriftung (z. B. Seite prüfen).
+	 * @param array<int, array{label:string, href?:string, attrs?:array<string,string>, variant?:string}> $actions Weitere Aktionen.
+	 * @param string               $title   Optionaler kurzer Titel über dem Text.
+	 */
+	public function promo( string $message, string $url = '', string $label = '', array $actions = array(), string $title = '' ): void {
 		echo '<aside class="' . esc_attr( $this->cls( 'promo' ) ) . '">';
-		echo '<p class="' . esc_attr( $this->cls( 'promo__text' ) ) . '">';
-		echo esc_html( $message );
+		echo '<span class="' . esc_attr( $this->cls( 'promo__icon' ) ) . '" aria-hidden="true">';
+		echo $this->notice_icon_svg( 'radar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		echo '</span>';
+		echo '<div class="' . esc_attr( $this->cls( 'promo__main' ) ) . '">';
+		if ( '' !== $title ) {
+			echo '<p class="' . esc_attr( $this->cls( 'promo__title' ) ) . '">' . esc_html( $title ) . '</p>';
+		}
+		echo '<p class="' . esc_attr( $this->cls( 'promo__text' ) ) . '">' . esc_html( $message ) . '</p>';
+		echo '</div>';
+
 		if ( '' !== $url ) {
-			$label = '' !== $label ? $label : $url;
-			echo ' ';
-			printf(
-				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
-				esc_url( $url ),
-				esc_html( $label )
+			$actions[] = array(
+				'label'   => '' !== $label ? $label : __( 'Seite prüfen', '__TEXT_DOMAIN__' ),
+				'href'    => $url,
+				'variant' => 'secondary',
+				'attrs'   => array(
+					'target' => '_blank',
+					'rel'    => 'noopener noreferrer',
+				),
 			);
 		}
-		echo '</p></aside>';
+
+		if ( $actions ) {
+			echo '<div class="' . esc_attr( $this->cls( 'promo__actions' ) ) . '">';
+			foreach ( $actions as $action ) {
+				if ( ! is_array( $action ) || empty( $action['label'] ) ) {
+					continue;
+				}
+				$action_label = (string) $action['label'];
+				$href         = isset( $action['href'] ) ? (string) $action['href'] : '';
+				$variant      = isset( $action['variant'] ) ? (string) $action['variant'] : 'secondary';
+				$attrs        = isset( $action['attrs'] ) && is_array( $action['attrs'] ) ? $action['attrs'] : array();
+				$this->action_control( $action_label, $variant, $href, $attrs );
+			}
+			echo '</div>';
+		}
+
+		echo '</aside>';
 	}
 
 	/**

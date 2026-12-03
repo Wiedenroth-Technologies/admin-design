@@ -14,30 +14,41 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 - [ ] Kein `hr` unter einer Card-Sektion.
 - [ ] Kein `border-top` am Footer direkt unter Cards.
 - [ ] Keine `border-top`/`border-bottom`-Trenner an Card-Sektionen am Ende.
+- [ ] In Cards keine Trennlinien über Buttons, Aktionsbereichen, Tipps oder Abschnitten; nur Abstand (`20px` bzw. Stack `10px`).
 - [ ] Keine Flush-Tabellenrahmen, die unten wie eine Linie wirken.
+- [ ] Ausnahme: dezente Zeilentrennlinien in Tabellen (ohne Linie nach der letzten Zeile).
 
-## Hinweise
+## Speichern
 
-- [ ] Kit-Notices haben 1px Rahmen und leichten Hintergrund je Typ (info, success, warning, error).
-- [ ] Kein `border-left-width: 3px` und kein farbiger Balken links.
-- [ ] WordPress-`.notice` im Plugin-Bereich ebenfalls mit 1px Rahmen (Balken überschrieben).
+- [ ] Genau eine fixierte Speichern-Leiste mittig unten (`wt-savebar`), nicht in Cards oder zwischen Sektionen.
+- [ ] Nur auf Tabs mit speicherbaren Einstellungen; Dashboard, Audit-Log und Integrity ohne Leiste.
+- [ ] Formulare mit `data-wt-save` markiert; mehrere Formulare teilen eine Leiste (nacheinander speichern).
+- [ ] AJAX-Speichern mit Loader und Status; Fallback ohne JS ist normaler Submit.
+- [ ] `data-wt-reload-on-save="1"` nur wo Navigation/Module nach dem Speichern neu aufgebaut werden müssen.
+
+## Hinweise und Promo
+
+- [ ] Normale Notices sind neutral (heller Hintergrund, 1px grauer Rahmen), ohne Farbbalken und ohne Warngelb.
+- [ ] Nur echte Fehler dürfen dezent rötlich sein.
+- [ ] Aktionen (Verwerfen, Prüfen) sind kleine Kit-Buttons rechts am Hinweis, keine Textlinks mitten im Satz.
+- [ ] `wt-promo` (Scanner) ist eine eigene kompakte CTA-Zeile (ca. 56 bis 64px) mit Icon und leichter Orange-Akzentfläche, getrennt von Notice.
 
 ## Tabellen
 
 - [ ] Tabelle liegt in einer gepolsterten Card (Padding 24px seitlich).
-- [ ] Zellen-Padding `14px 20px` (insgesamt 44px bis zum Text).
+- [ ] Zellen-Padding `16px 20px`, gleicher Innenabstand links und rechts.
 - [ ] Kein zweiter Rahmen um die Tabelle.
-- [ ] Kopfzeile ohne grauen Hintergrund.
-- [ ] `border-collapse: collapse`, dezente Zeilentrennlinien.
+- [ ] Kopfzeile klein, grau, ohne Hintergrund.
+- [ ] Hauptspalte fett; Beschreibung ruhig grau mit begrenzter Zeilenlänge.
+- [ ] Status als Pill fester Mindestbreite (ok/warn/off).
 - [ ] Eine Tabellenvariante, keine Flush-Variante.
-- [ ] Pagination nutzt die Kit-Klassen (wie SentryGate/BlockForge).
+- [ ] Pagination nutzt die Kit-Klassen.
 
 ## Clean
 
 - [ ] Keine Popups, Modals oder Upsell-Banner im Admin.
 - [ ] Keine Dashboard-Widgets aus dem Kit.
 - [ ] Funktionale Bestätigungsdialoge nach Klick sind erlaubt.
-- [ ] Tool-Hinweise (z. B. Scanner) nutzen `wt-promo`: klein, grau, einfacher Textlink, ohne Farbbalken und ohne Akzentfarbe.
 
 ## Marke und Assets
 

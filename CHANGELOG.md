@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Fixierte Speichern-Leiste (`wt-savebar`) mittig unten, AJAX-Submit ohne Neuladen
+- Helper `mark_save_form()` und `render_save_bar()`
+- Notices neutral (weiß/grau), Aktionen als kleine Buttons rechts; nur error dezent rötlich
+- `wt-promo` als eigene kompakte Tool-CTA (Scanner) mit leichter Orange-Akzentfläche, getrennt von Notice
+- Tabellen aufgewertet: mehr Zeilenhöhe, Kopf klein/grau, Hauptspalte fett, Status-Pills
+- Keine Trennlinien in Cards (nur Abstände; Ausnahme Tabellenzeilen)
+
 ## 1.0.0
 
 Erstes kanonisches Admin-Kit für die WordPress-Plugins von Wiedenroth Technologies.
