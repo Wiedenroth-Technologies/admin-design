@@ -41,12 +41,29 @@
 		.demo-wt-table tbody tr.is-demo-hover .demo-wt-table__actions { opacity: 1; }
 		.demo-wt-table tbody tr.is-demo-hover > th,
 		.demo-wt-table tbody tr.is-demo-hover > td { background: #fafbfc; }
+		/* Savebar-Zustände in der Seite (nicht fixed). */
+		.savebar-states {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 48px 32px;
+			justify-content: center;
+			align-items: flex-end;
+			padding: 48px 16px 24px;
+		}
+		.savebar-states .demo-wt-savebar {
+			position: relative;
+			left: auto;
+			right: auto;
+			bottom: auto;
+			padding: 0;
+			pointer-events: auto;
+		}
 	</style>
 </head>
 <body class="demo-wt-screen">
 	<div class="page">
 		<h1>Admin Kit Demo</h1>
-		<p class="lead">Vorschau für Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.1.1).</p>
+		<p class="lead">Vorschau für Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.1.2).</p>
 
 		<div class="demo-wt-app">
 			<div class="stack">
@@ -169,10 +186,46 @@
 						</div>
 					</div>
 				</section>
+
+				<section class="demo-wt-card">
+					<div class="demo-wt-card__head">
+						<h2 class="demo-wt-card__title">Speichern-Leiste</h2>
+						<p class="demo-wt-card__text">Leer, Erfolg und Fehler. Status sitzt über der Pille und verschiebt den Button nicht.</p>
+					</div>
+					<div class="savebar-states" id="savebar-states">
+						<div class="demo-wt-savebar" data-state="empty">
+							<div class="demo-wt-savebar__panel" data-testid="savebar-empty">
+								<p class="demo-wt-savebar__status" role="status" aria-live="polite"></p>
+								<button type="button" class="demo-wt-btn demo-wt-btn--primary demo-wt-savebar__btn">
+									<span>Module speichern</span>
+									<span class="demo-wt-savebar__spinner" aria-hidden="true"></span>
+								</button>
+							</div>
+						</div>
+						<div class="demo-wt-savebar" data-state="ok">
+							<div class="demo-wt-savebar__panel" data-testid="savebar-ok">
+								<p class="demo-wt-savebar__status" data-tone="ok" role="status" aria-live="polite">Gespeichert</p>
+								<button type="button" class="demo-wt-btn demo-wt-btn--primary demo-wt-savebar__btn">
+									<span>Module speichern</span>
+									<span class="demo-wt-savebar__spinner" aria-hidden="true"></span>
+								</button>
+							</div>
+						</div>
+						<div class="demo-wt-savebar" data-state="error">
+							<div class="demo-wt-savebar__panel" data-testid="savebar-error">
+								<p class="demo-wt-savebar__status" data-tone="error" role="status" aria-live="polite">Fehler beim Speichern.</p>
+								<button type="button" class="demo-wt-btn demo-wt-btn--primary demo-wt-savebar__btn">
+									<span>Module speichern</span>
+									<span class="demo-wt-savebar__spinner" aria-hidden="true"></span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</section>
 			</div>
 
-			<div class="demo-wt-savebar" data-wt-savebar>
-				<div class="demo-wt-savebar__panel">
+			<div class="demo-wt-savebar" data-wt-savebar id="savebar-fixed">
+				<div class="demo-wt-savebar__panel" data-testid="savebar-fixed-empty">
 					<p class="demo-wt-savebar__status" role="status" aria-live="polite"></p>
 					<button type="button" class="demo-wt-btn demo-wt-btn--primary demo-wt-savebar__btn">
 						<span>Speichern</span>

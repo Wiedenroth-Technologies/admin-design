@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- Speichern-Leiste: Panel-Padding symmetrisch (8px), gap 0, Button mittig
+- Statusmeldung bei Text absolut über der Pille; `:empty` ausgeblendet
+- Mobil: Panel zentriert, kein `space-between`
+
 ## 1.1.1
 
 - Flush-Tabelle: `scrollbar-gutter` an `table-wrap` entfernt (kein weißer Steg links/rechts)
