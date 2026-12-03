@@ -35,13 +35,15 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 
 ## Tabellen
 
-- [ ] Tabelle liegt in einer gepolsterten Card (Padding 24px seitlich).
-- [ ] Zellen-Padding `16px 20px`, gleicher Innenabstand links und rechts.
+- [ ] Flush in der Card (`card--flush`): Titel mit Card-Padding, Tabelle stößt links/rechts/unten an den Kartenrand.
 - [ ] Kein zweiter Rahmen um die Tabelle.
-- [ ] Kopfzeile klein, grau, ohne Hintergrund.
-- [ ] Hauptspalte fett; Beschreibung ruhig grau mit begrenzter Zeilenlänge.
-- [ ] Status als Pill fester Mindestbreite (ok/warn/off).
-- [ ] Eine Tabellenvariante, keine Flush-Variante.
+- [ ] Kopfzeile hellgrau, kleine graue Labels, feine Linie darunter.
+- [ ] Zellen-Padding symmetrisch `12px 16px` (erste und letzte Spalte links/rechts gleich 16px).
+- [ ] Kompakte Zeilen (min. ca. 38px), `vertical-align: middle` für Text, Pills und Aktionen.
+- [ ] Feine hellgraue Zeilentrennlinien; keine Linie nach der letzten Zeile.
+- [ ] Hauptspalte fett inkl. optionaler `table__desc`; Datum/Zahl mit `table__date`/`table__num`.
+- [ ] Status als kleine Pill mit Punkt; Aktionen rechts, Desktop erst bei Hover sichtbar.
+- [ ] Leerzustand über `empty_state` in `table-wrap`.
 - [ ] Pagination nutzt die Kit-Klassen.
 
 ## Clean

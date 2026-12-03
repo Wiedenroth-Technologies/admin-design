@@ -6,7 +6,7 @@
 - Helper `mark_save_form()` und `render_save_bar()`
 - Notices neutral (weiß/grau), Aktionen als kleine Buttons rechts; nur error dezent rötlich
 - `wt-promo` als eigene kompakte Tool-CTA (Scanner) mit leichter Orange-Akzentfläche, getrennt von Notice
-- Tabellen aufgewertet: mehr Zeilenhöhe, Kopf klein/grau, Hauptspalte fett, Status-Pills
+- Kompakte Flush-Tabelle nach SentryGate-Referenz (hellgrauer Kopf, feine Zeilenlinien, mittige Zellen, Pills)
 - Keine Trennlinien in Cards (nur Abstände; Ausnahme Tabellenzeilen)
 
 ## 1.0.0

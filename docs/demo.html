@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Wiedenroth Admin Kit Demo</title>
+	<link rel="stylesheet" href="demo-wt-admin.css" />
+	<style>
+		body {
+			margin: 0;
+			background: #edf0f3;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+		}
+		.page {
+			max-width: 980px;
+			margin: 0 auto;
+			padding: 24px 16px 120px;
+		}
+		.page h1 {
+			margin: 0 0 8px;
+			font-size: 22px;
+			color: #27335a;
+		}
+		.page .lead {
+			margin: 0 0 20px;
+			color: #667085;
+			font-size: 14px;
+		}
+		.stack { display: flex; flex-direction: column; gap: 20px; }
+		.screen-reader-text {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			border: 0;
+		}
+		/* Demo: erste Zeile mit sichtbaren Aktionen. */
+		.demo-wt-table tbody tr.is-demo-hover .demo-wt-table__actions { opacity: 1; }
+		.demo-wt-table tbody tr.is-demo-hover > th,
+		.demo-wt-table tbody tr.is-demo-hover > td { background: #fafbfc; }
+	</style>
+</head>
+<body class="demo-wt-screen">
+	<div class="page">
+		<h1>Admin Kit Demo</h1>
+		<p class="lead">Vorschau für Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.1.0).</p>
+
+		<div class="demo-wt-app">
+			<div class="stack">
+				<aside class="demo-wt-promo">
+					<span class="demo-wt-promo__icon" aria-hidden="true">
+						<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L15.2 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+					</span>
+					<div class="demo-wt-promo__main">
+						<p class="demo-wt-promo__title">Scanner</p>
+						<p class="demo-wt-promo__text">Externe Seite auf Tracker und Skripte prüfen.</p>
+					</div>
+					<div class="demo-wt-promo__actions">
+						<a class="demo-wt-btn demo-wt-btn--secondary" href="#">Seite prüfen</a>
+					</div>
+				</aside>
+
+				<div class="demo-wt-notice demo-wt-notice--info" role="status">
+					<span class="demo-wt-notice__icon" aria-hidden="true">
+						<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.25" r="1" fill="currentColor"/></svg>
+					</span>
+					<div class="demo-wt-notice__main">
+						<p class="demo-wt-notice__text">Die wöchentliche Prüfung hat eine Änderung gefunden.</p>
+					</div>
+					<div class="demo-wt-notice__actions">
+						<button type="button" class="demo-wt-btn demo-wt-btn--secondary">Verwerfen</button>
+					</div>
+				</div>
+
+				<section class="demo-wt-card demo-wt-card--flush" id="table-card">
+					<div class="demo-wt-card__head">
+						<h2 class="demo-wt-card__title">Sicherheitsstatus</h2>
+						<p class="demo-wt-card__text">Kompakte Flush-Tabelle, Referenz für alle Plugins.</p>
+					</div>
+					<div class="demo-wt-table-wrap">
+						<table class="demo-wt-table">
+							<thead>
+								<tr>
+									<th scope="col">Prüfung</th>
+									<th scope="col">Status</th>
+									<th scope="col">Wert</th>
+									<th scope="col">Datum</th>
+									<th scope="col"><span class="screen-reader-text">Aktionen</span></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="is-demo-hover">
+									<th scope="row">
+										<span class="demo-wt-table__primary">Login-Schutz</span>
+										<span class="demo-wt-table__desc">Brute-Force und Challenge aktiv</span>
+									</th>
+									<td><span class="demo-wt-badge demo-wt-badge--ok"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Aktiv</span></td>
+									<td><span class="demo-wt-table__num">1.248</span></td>
+									<td><span class="demo-wt-table__date">2026-03-12 09:41</span></td>
+									<td>
+										<div class="demo-wt-table__actions">
+											<button type="button" class="demo-wt-table__action">Bearbeiten</button>
+											<button type="button" class="demo-wt-table__action demo-wt-table__action--danger">Löschen</button>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th scope="row">
+										<span class="demo-wt-table__primary">Datei-Integrität</span>
+										<span class="demo-wt-table__desc">Wöchentlicher Hash-Abgleich</span>
+									</th>
+									<td><span class="demo-wt-badge demo-wt-badge--warn"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Prüfung</span></td>
+									<td><span class="demo-wt-table__num">842</span></td>
+									<td><span class="demo-wt-table__date">2026-03-11 18:02</span></td>
+									<td>
+										<div class="demo-wt-table__actions">
+											<button type="button" class="demo-wt-table__action">Bearbeiten</button>
+											<button type="button" class="demo-wt-table__action demo-wt-table__action--danger">Löschen</button>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th scope="row">
+										<span class="demo-wt-table__primary">XML-RPC</span>
+										<span class="demo-wt-table__desc">Endpoint ist gesperrt</span>
+									</th>
+									<td><span class="demo-wt-badge demo-wt-badge--ok"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Aktiv</span></td>
+									<td><span class="demo-wt-table__num">96</span></td>
+									<td><span class="demo-wt-table__date">2026-03-10 07:15</span></td>
+									<td>
+										<div class="demo-wt-table__actions">
+											<button type="button" class="demo-wt-table__action">Bearbeiten</button>
+											<button type="button" class="demo-wt-table__action demo-wt-table__action--danger">Löschen</button>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th scope="row">
+										<span class="demo-wt-table__primary">Admin-Benachrichtigung</span>
+										<span class="demo-wt-table__desc">E-Mail bei kritischen Ereignissen</span>
+									</th>
+									<td><span class="demo-wt-badge demo-wt-badge--off"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Aus</span></td>
+									<td><span class="demo-wt-table__num">0</span></td>
+									<td><span class="demo-wt-table__date">2026-03-09 12:30</span></td>
+									<td>
+										<div class="demo-wt-table__actions">
+											<button type="button" class="demo-wt-table__action">Bearbeiten</button>
+											<button type="button" class="demo-wt-table__action demo-wt-table__action--danger">Löschen</button>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="demo-wt-card demo-wt-card--flush">
+					<div class="demo-wt-card__head">
+						<h2 class="demo-wt-card__title">Leerzustand</h2>
+					</div>
+					<div class="demo-wt-table-wrap">
+						<div class="demo-wt-empty">
+							<div class="demo-wt-empty__icon" aria-hidden="true">∅</div>
+							<p class="demo-wt-empty__title">Keine Einträge</p>
+							<p class="demo-wt-empty__text">Sobald Daten vorliegen, erscheinen sie in dieser Tabelle.</p>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			<div class="demo-wt-savebar" data-wt-savebar>
+				<div class="demo-wt-savebar__panel">
+					<p class="demo-wt-savebar__status" role="status" aria-live="polite"></p>
+					<button type="button" class="demo-wt-btn demo-wt-btn--primary demo-wt-savebar__btn">
+						<span>Speichern</span>
+						<span class="demo-wt-savebar__spinner" aria-hidden="true"></span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -17,6 +17,8 @@ Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.1.0`). Bei sichtbaren De
 | `src/class-admin-ui.php.tpl` | PHP-Helfer-Vorlage |
 | `scripts/sync.sh` | Kopie ins Plugin bzw. Abweichungscheck |
 | `CHECKLIST.md` | Design- und Clean-Regeln |
+| `docs/demo.html` | Visuelle Demo (Tabelle, Notice, Promo, Savebar) |
+| `docs/demo-wt-admin.css` | Gerenderte Demo-CSS (`__SLUG__` = `demo`) |
 
 ## Platzhalter
 
@@ -95,9 +97,32 @@ $ui->promo(
 
 Kompakte Zeile (ca. 56 bis 64px) mit Icon, leichter Orange-Akzentfläche und Button rechts. Kein Farbbalken, kein Warngelb.
 
-### Tabelle
+### Tabelle (`wt-table`)
 
-In gepolsterter Card: Kopf klein/grau ohne Hintergrund, Hauptzelle mit `table__primary`, Beschreibung mit `table__desc`, Status über `badge`.
+Referenz: SentryGate „Sicherheitsstatus“. Flush in `card--flush`, kompakt.
+
+```html
+<div class="{slug}-wt-card {slug}-wt-card--flush">
+  <div class="{slug}-wt-card__head">…</div>
+  <div class="{slug}-wt-table-wrap">
+    <table class="{slug}-wt-table">
+      <thead><tr><th scope="col">Prüfung</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <span class="{slug}-wt-table__primary">Login-Schutz</span>
+            <span class="{slug}-wt-table__desc">Brute-Force aktiv</span>
+          </th>
+          <td><?php $ui->badge( 'ok', 'Aktiv' ); ?></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
+Werte: Zellen-Padding `12px 16px`, Kopf gleiche Padding-Werte, `vertical-align: middle`, Zeilentrennlinien 1px, letzte Zeile ohne Linie. Demo: `docs/demo.html`.
+
 
 ## Kernregeln (kurz)
 

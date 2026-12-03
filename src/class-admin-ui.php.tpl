@@ -667,6 +667,24 @@ class __PHP_CLASS__ {
 
 
 
+
+	/**
+	 * Leerzustand für Tabellen und Listen.
+	 *
+	 * @param string $title   Kurztitel.
+	 * @param string $text    Erklärung.
+	 * @param string $icon    Optionales Zeichen/Emoji für das Icon (rein dekorativ).
+	 */
+	public function empty_state( string $title, string $text = '', string $icon = '∅' ): void {
+		echo '<div class="' . esc_attr( $this->cls( 'empty' ) ) . '">';
+		echo '<div class="' . esc_attr( $this->cls( 'empty__icon' ) ) . '" aria-hidden="true">' . esc_html( $icon ) . '</div>';
+		echo '<p class="' . esc_attr( $this->cls( 'empty__title' ) ) . '">' . esc_html( $title ) . '</p>';
+		if ( '' !== $text ) {
+			echo '<p class="' . esc_attr( $this->cls( 'empty__text' ) ) . '">' . esc_html( $text ) . '</p>';
+		}
+		echo '</div>';
+	}
+
 	/**
 	 * Markiert ein Einstellungsformular für die Speichern-Leiste.
 	 * Mehrere Formulare pro Tab: eine Leiste speichert alle data-wt-save-Formulare nacheinander.
