@@ -6,7 +6,7 @@ Jedes Plugin erhält eine eigene Kopie von CSS, JS und PHP-Helfer. Es gibt keine
 
 ## Version
 
-Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.1`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
+Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.2`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
 
 ## Inhalt
 

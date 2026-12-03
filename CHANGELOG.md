@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- UI-Chrome-Strings in PHP/JS auf Englisch als Quellsprache (Save, Search, Tip:, Legal, Pagination, …)
+- `empty_state()`: Default-Icon leer; Icon-Kachel nur bei gesetztem Icon
+
 ## 1.2.1
 
 - `wt-promo` als neutrale Karte (Variante A): Oberfläche/Border wie Cards, Orange nur Icon und Button
