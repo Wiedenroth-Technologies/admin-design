@@ -33,6 +33,14 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 - [ ] Aktionen (Verwerfen, Prüfen) sind kleine Kit-Buttons rechts am Hinweis, keine Textlinks mitten im Satz.
 - [ ] `wt-promo` (Scanner) ist eine eigene kompakte CTA-Zeile (ca. 56 bis 64px) mit Icon und leichter Orange-Akzentfläche, getrennt von Notice.
 
+## Toolbar und Suche
+
+- [ ] Suchfelder und Filterzeilen immer `wt-toolbar`/`wt-search`, ein Feldformat (36px, 8px Radius).
+- [ ] Label der Suche nur für Screenreader (`sr-only`); sichtbarer Placeholder.
+- [ ] Toolbar-Insets links/rechts wie Tabelle (16px); keine HR zwischen Toolbar und Tabelle.
+- [ ] Aktionen rechts als Kit-Buttons (nicht als Textlinks); mobil darunter volle Breite.
+- [ ] Selects und Text-/Number-/Date-/Email-Inputs im selben Feldformat.
+
 ## Tabellen
 
 - [ ] Flush in der Card (`card--flush`): Titel mit Card-Padding, Tabelle stößt links/rechts/unten an den Kartenrand.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Muster `wt-toolbar` / `wt-search`: Filterzeile unter Card-Kopf, Suche mit Lupe und Placeholder
+- Aktionen (Filtern, CSV) als Kit-Buttons rechts; mobil darunter volle Breite
+- Einheitliches Feldformat: Inputs/Selects 36px Höhe, Radius `--wt-btn-radius` (8px)
+- PHP-Helfer `search_field()`; README und CHECKLIST ergänzt
+
 ## 1.1.3
 
 - Speichern-Leiste: konzentrische Rundungen (`--wt-btn-radius` + `--wt-savebar-pad` + Border = 17px)

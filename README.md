@@ -6,7 +6,7 @@ Jedes Plugin erhält eine eigene Kopie von CSS, JS und PHP-Helfer. Es gibt keine
 
 ## Version
 
-Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.1.3`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
+Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.0`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
 
 ## Inhalt
 
@@ -17,7 +17,7 @@ Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.1.3`). Bei sichtbaren De
 | `src/class-admin-ui.php.tpl` | PHP-Helfer-Vorlage |
 | `scripts/sync.sh` | Kopie ins Plugin bzw. Abweichungscheck |
 | `CHECKLIST.md` | Design- und Clean-Regeln |
-| `docs/demo.html` | Visuelle Demo (Tabelle, Notice, Promo, Savebar) |
+| `docs/demo.html` | Visuelle Demo (Toolbar/Suche, Tabelle, Notice, Promo, Savebar) |
 | `docs/demo-wt-admin.css` | Gerenderte Demo-CSS (`__SLUG__` = `demo`) |
 
 ## Platzhalter
@@ -97,6 +97,25 @@ $ui->promo(
 
 Kompakte Zeile (ca. 56 bis 64px) mit Icon, leichter Orange-Akzentfläche und Button rechts. Kein Farbbalken, kein Warngelb.
 
+### Toolbar und Suche (`wt-toolbar` / `wt-search`)
+
+Filterzeile direkt unter dem Card-Kopf (Flush: Insets 16px wie Tabelle). Ein Feldformat für Text, Select und Number/Date: Höhe 36px, Radius `--wt-btn-radius` (8px), 1px Rand, Fokus `--wt-focus`.
+
+```php
+<div class="<?php echo esc_attr( $ui->cls( 'toolbar' ) ); ?>">
+	<div class="<?php echo esc_attr( $ui->cls( 'toolbar__fields' ) ); ?>">
+		<?php $ui->search_field( 's', $search, __( 'Suchen…', '…' ), __( 'Suche', '…' ) ); ?>
+		<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" name="category">…</select>
+	</div>
+	<div class="<?php echo esc_attr( $ui->cls( 'toolbar__actions' ) ); ?>">
+		<?php $ui->button( __( 'Filtern', '…' ), 'primary', 'submit' ); ?>
+		<?php $ui->button( __( 'CSV exportieren', '…' ), 'secondary', 'submit' ); ?>
+	</div>
+</div>
+```
+
+Keine HR zwischen Toolbar und Tabelle; nur die normale Tabellen-Kopflinie.
+
 ### Tabelle (`wt-table`)
 
 Referenz: SentryGate „Sicherheitsstatus“. Flush in `card--flush`, kompakt.
@@ -130,7 +149,8 @@ Werte: Zellen-Padding `12px 16px`, Kopf gleiche Padding-Werte, `vertical-align: 
 2. Eine Speichern-Leiste mittig unten, fixiert.
 3. Notices neutral; Promo als eigene kompakte CTA.
 4. Eine Tabellenvariante mit Pills und gleicher Innenabstand.
-5. Clean: keine Upsell-Popups; funktionale Bestätigungen nach Klick erlaubt.
-6. Header-Logo 50×50px nur im Kit.
+5. Suchfelder und Filterzeilen immer `wt-toolbar`/`wt-search`, ein Feldformat (36px, 8px Radius).
+6. Clean: keine Upsell-Popups; funktionale Bestätigungen nach Klick erlaubt.
+7. Header-Logo 50×50px nur im Kit.
 
 Details: `CHECKLIST.md`.

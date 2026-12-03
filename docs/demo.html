@@ -58,12 +58,18 @@
 			padding: 0;
 			pointer-events: auto;
 		}
+		/* Demo: Fokus-Ring ohne echten Fokus (Screenshot). */
+		.demo-wt-search__input.is-demo-focus {
+			border-color: #27335a;
+			box-shadow: 0 0 0 3px rgba(39, 51, 90, 0.22);
+			outline: none;
+		}
 	</style>
 </head>
 <body class="demo-wt-screen">
 	<div class="page">
 		<h1>Admin Kit Demo</h1>
-		<p class="lead">Vorschau für Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.1.3).</p>
+		<p class="lead">Vorschau für Toolbar/Suche, Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.2.0).</p>
 
 		<div class="demo-wt-app">
 			<div class="stack">
@@ -91,6 +97,114 @@
 						<button type="button" class="demo-wt-btn demo-wt-btn--secondary">Verwerfen</button>
 					</div>
 				</div>
+
+				<section class="demo-wt-card demo-wt-card--flush" id="toolbar-card" data-testid="toolbar-desktop">
+					<div class="demo-wt-card__head">
+						<h2 class="demo-wt-card__title">Einwilligungen</h2>
+						<p class="demo-wt-card__text">Filterzeile mit Suche, Aktionen rechts in einer Zeile.</p>
+					</div>
+					<div class="demo-wt-toolbar">
+						<div class="demo-wt-toolbar__fields">
+							<div class="demo-wt-search">
+								<label class="demo-wt-sr-only" for="demo-search-empty">Suche</label>
+								<span class="demo-wt-search__icon" aria-hidden="true">
+									<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+								</span>
+								<input type="search" class="demo-wt-search__input" id="demo-search-empty" name="s" value="" placeholder="Suchen…" data-testid="search-empty" />
+							</div>
+						</div>
+						<div class="demo-wt-toolbar__actions">
+							<button type="button" class="demo-wt-btn demo-wt-btn--primary">Filtern</button>
+							<button type="button" class="demo-wt-btn demo-wt-btn--secondary">CSV exportieren</button>
+						</div>
+					</div>
+					<div class="demo-wt-table-wrap">
+						<table class="demo-wt-table">
+							<thead>
+								<tr>
+									<th scope="col">Besucher</th>
+									<th scope="col">Status</th>
+									<th scope="col">Datum</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row"><span class="demo-wt-table__primary">demo.example</span></th>
+									<td><span class="demo-wt-badge demo-wt-badge--ok"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Erteilt</span></td>
+									<td><span class="demo-wt-table__date">2026-03-12 09:41</span></td>
+								</tr>
+								<tr>
+									<th scope="row"><span class="demo-wt-table__primary">shop.example</span></th>
+									<td><span class="demo-wt-badge demo-wt-badge--off"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Abgelehnt</span></td>
+									<td><span class="demo-wt-table__date">2026-03-11 18:02</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="demo-wt-card demo-wt-card--flush" id="toolbar-select-card" data-testid="toolbar-select">
+					<div class="demo-wt-card__head">
+						<h2 class="demo-wt-card__title">Einwilligungen mit Filter</h2>
+						<p class="demo-wt-card__text">Suche und Select in derselben Toolbar-Zeile.</p>
+					</div>
+					<div class="demo-wt-toolbar">
+						<div class="demo-wt-toolbar__fields">
+							<div class="demo-wt-search">
+								<label class="demo-wt-sr-only" for="demo-search-filled">Suche</label>
+								<span class="demo-wt-search__icon" aria-hidden="true">
+									<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+								</span>
+								<input type="search" class="demo-wt-search__input" id="demo-search-filled" name="s" value="newsletter" placeholder="Suchen…" data-testid="search-filled" />
+							</div>
+							<select class="demo-wt-select" aria-label="Kategorie" data-testid="toolbar-select-field">
+								<option value="">Alle Kategorien</option>
+								<option value="marketing" selected>Marketing</option>
+								<option value="statistik">Statistik</option>
+							</select>
+						</div>
+						<div class="demo-wt-toolbar__actions">
+							<button type="button" class="demo-wt-btn demo-wt-btn--primary">Filtern</button>
+							<button type="button" class="demo-wt-btn demo-wt-btn--secondary">CSV exportieren</button>
+						</div>
+					</div>
+					<div class="demo-wt-table-wrap">
+						<table class="demo-wt-table">
+							<thead>
+								<tr>
+									<th scope="col">Besucher</th>
+									<th scope="col">Kategorie</th>
+									<th scope="col">Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row"><span class="demo-wt-table__primary">newsletter</span></th>
+									<td>Marketing</td>
+									<td><span class="demo-wt-badge demo-wt-badge--ok"><span class="demo-wt-badge__dot" aria-hidden="true"></span>Erteilt</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="demo-wt-card" id="search-focus-card" data-testid="toolbar-focus">
+					<div class="demo-wt-card__head">
+						<h2 class="demo-wt-card__title">Suchfeld Fokus</h2>
+						<p class="demo-wt-card__text">Einheitliches Feldformat: 36px, Radius 8px, Fokusring.</p>
+					</div>
+					<div class="demo-wt-toolbar" style="padding: 0;">
+						<div class="demo-wt-toolbar__fields">
+							<div class="demo-wt-search">
+								<label class="demo-wt-sr-only" for="demo-search-focus">Suche</label>
+								<span class="demo-wt-search__icon" aria-hidden="true">
+									<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+								</span>
+								<input type="search" class="demo-wt-search__input is-demo-focus" id="demo-search-focus" name="s" value="" placeholder="Suchen…" data-testid="search-focus" />
+							</div>
+						</div>
+					</div>
+				</section>
 
 				<section class="demo-wt-card demo-wt-card--flush" id="table-card">
 					<div class="demo-wt-card__head">
