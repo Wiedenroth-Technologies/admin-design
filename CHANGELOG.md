@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Flush-Tabelle: `scrollbar-gutter` an `table-wrap` entfernt (kein weißer Steg links/rechts)
+- `table__desc` ohne `max-width`; `margin-top` nur unter `table__primary`
+
 ## 1.1.0
 
 - Fixierte Speichern-Leiste (`wt-savebar`) mittig unten, AJAX-Submit ohne Neuladen
