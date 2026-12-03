@@ -6,7 +6,7 @@ Jedes Plugin erhält eine eigene Kopie von CSS, JS und PHP-Helfer. Es gibt keine
 
 ## Version
 
-Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.0`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
+Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.1`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
 
 ## Inhalt
 
@@ -95,7 +95,7 @@ $ui->promo(
 );
 ```
 
-Kompakte Zeile (ca. 56 bis 64px) mit Icon, leichter Orange-Akzentfläche und Button rechts. Kein Farbbalken, kein Warngelb.
+Neutrale Karte (`var(--wt-surface)`, 1px Border): Orange nur in Icon-Kachel und Secondary-Button (36px). Mobil: Icon | Text, Button darunter an der Textkante.
 
 ### Toolbar und Suche (`wt-toolbar` / `wt-search`)
 
@@ -147,7 +147,7 @@ Werte: Zellen-Padding `12px 16px`, Kopf gleiche Padding-Werte, `vertical-align: 
 
 1. Abstände nur über `--wt-space` und Kit-Gaps; in Cards keine Trennlinien, nur Abstand.
 2. Eine Speichern-Leiste mittig unten, fixiert.
-3. Notices neutral; Promo als eigene kompakte CTA.
+3. Notices neutral; Scanner-Promo ist neutrale Karte, nur Icon und Button orange.
 4. Eine Tabellenvariante mit Pills und gleicher Innenabstand.
 5. Suchfelder und Filterzeilen immer `wt-toolbar`/`wt-search`, ein Feldformat (36px, 8px Radius).
 6. Clean: keine Upsell-Popups; funktionale Bestätigungen nach Klick erlaubt.

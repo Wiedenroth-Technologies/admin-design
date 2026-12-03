@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- `wt-promo` als neutrale Karte (Variante A): Oberfläche/Border wie Cards, Orange nur Icon und Button
+- Promo-Button normale Kit-Höhe 36px; mobil Icon|Text, Button unter der Textkante
+- Gradient-, Orange-Rahmen- und 56–64px-Sonderregeln entfernt
+
 ## 1.2.0
 
 - Muster `wt-toolbar` / `wt-search`: Filterzeile unter Card-Kopf, Suche mit Lupe und Placeholder

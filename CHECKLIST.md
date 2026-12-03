@@ -31,7 +31,8 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 - [ ] Normale Notices sind neutral (heller Hintergrund, 1px grauer Rahmen), ohne Farbbalken und ohne Warngelb.
 - [ ] Nur echte Fehler dürfen dezent rötlich sein.
 - [ ] Aktionen (Verwerfen, Prüfen) sind kleine Kit-Buttons rechts am Hinweis, keine Textlinks mitten im Satz.
-- [ ] `wt-promo` (Scanner) ist eine eigene kompakte CTA-Zeile (ca. 56 bis 64px) mit Icon und leichter Orange-Akzentfläche, getrennt von Notice.
+- [ ] Scanner-Promo ist neutrale Karte, nur Icon und Button orange; getrennt von Notice.
+- [ ] Promo-Button normale Kit-Höhe (36px); Notice-Aktionen bleiben kompakt (32px).
 
 ## Toolbar und Suche
 

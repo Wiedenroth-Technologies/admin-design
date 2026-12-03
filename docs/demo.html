@@ -69,16 +69,28 @@
 <body class="demo-wt-screen">
 	<div class="page">
 		<h1>Admin Kit Demo</h1>
-		<p class="lead">Vorschau für Toolbar/Suche, Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.2.0).</p>
+		<p class="lead">Vorschau für Toolbar/Suche, Flush-Tabelle, Notice, Promo und Speichern-Leiste (Kit 1.2.1).</p>
 
 		<div class="demo-wt-app">
 			<div class="stack">
-				<aside class="demo-wt-promo">
+				<aside class="demo-wt-promo" data-testid="promo-with-title">
 					<span class="demo-wt-promo__icon" aria-hidden="true">
 						<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L15.2 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
 					</span>
 					<div class="demo-wt-promo__main">
 						<p class="demo-wt-promo__title">Scanner</p>
+						<p class="demo-wt-promo__text">Externe Seite auf Tracker und Skripte prüfen. Ergebnisse helfen, Consent und Tags sauber zu halten.</p>
+					</div>
+					<div class="demo-wt-promo__actions">
+						<a class="demo-wt-btn demo-wt-btn--secondary" href="#">Seite prüfen</a>
+					</div>
+				</aside>
+
+				<aside class="demo-wt-promo" data-testid="promo-no-title">
+					<span class="demo-wt-promo__icon" aria-hidden="true">
+						<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L15.2 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+					</span>
+					<div class="demo-wt-promo__main">
 						<p class="demo-wt-promo__text">Externe Seite auf Tracker und Skripte prüfen.</p>
 					</div>
 					<div class="demo-wt-promo__actions">

@@ -804,9 +804,9 @@ class __PHP_CLASS__ {
 				}
 				$action_label = (string) $action['label'];
 				$href         = isset( $action['href'] ) ? (string) $action['href'] : '';
-				$variant      = isset( $action['variant'] ) ? (string) $action['variant'] : 'secondary';
 				$attrs        = isset( $action['attrs'] ) && is_array( $action['attrs'] ) ? $action['attrs'] : array();
-				$this->action_control( $action_label, $variant, $href, $attrs );
+				// Promo-Aktionen immer secondary (orange), Reihenfolge Icon → main → actions.
+				$this->action_control( $action_label, 'secondary', $href, $attrs );
 			}
 			echo '</div>';
 		}
