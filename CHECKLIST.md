@@ -52,6 +52,11 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 - [ ] Keine Dashboard-Widgets aus dem Kit.
 - [ ] Funktionale Bestätigungsdialoge nach Klick sind erlaubt.
 
+## Rundungen
+
+- [ ] Verschachtelte Rundungen konzentrisch (außen = innen + Abstand + Border).
+- [ ] Speichern-Leiste: Panel-Radius über `--wt-btn-radius` + `--wt-savebar-pad` + Border; Button bleibt `--wt-btn-radius`.
+
 ## Marke und Assets
 
 - [ ] Orange `#FE9A5C` als Secondary.

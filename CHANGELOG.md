@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+- Speichern-Leiste: konzentrische Rundungen (`--wt-btn-radius` + `--wt-savebar-pad` + Border = 17px)
+- Mobile ohne Sonder-Radius; Status-Chip bleibt eigenständig rund
+- CHECKLIST: Punkt zu verschachtelten Rundungen
+
 ## 1.1.2
 
 - Speichern-Leiste: Panel-Padding symmetrisch (8px), gap 0, Button mittig
