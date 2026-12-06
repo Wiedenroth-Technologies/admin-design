@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- Plugin-spezifische Prefixes beim Sync: `Prefix` → `{Prefix}_Admin_Ui` / `{Prefix}AdminUi` (WP.org Unique-Prefix)
+- Handles `{slug}-wt-admin`, Storage-Keys `{slug}_wt_*` mit Legacy-Fallback; Menü-Separator `separator-wiedenroth` (liest noch `separator-wt`)
+- Notice-Inbox ohne `ob_start()` (JS-only); Core-Update-Nags und Error-Notices bleiben sichtbar
+- Assets nur auf eigenen Admin-Screens; CSS-Selektoren unter `{slug}-wt-screen` / `{slug}-wt-*` gescoped
+- `scripts/sync.sh` nimmt `<slug> <Prefix> [text-domain]`; Docs und CHECKLIST angepasst
+
 ## 1.2.2
 
 - UI-Chrome-Strings in PHP/JS auf Englisch als Quellsprache (Save, Search, Tip:, Legal, Pagination, …)

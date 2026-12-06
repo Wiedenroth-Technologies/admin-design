@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Synchronisiert das kanonische Admin-Kit in ein Plugin-Verzeichnis.
 # Nutzung:
-#   ./scripts/sync.sh <plugin-pfad> <slug> <php-klasse> <js-global> [text-domain]
-#   ./scripts/sync.sh --check <plugin-pfad> <slug> <php-klasse> <js-global> [text-domain]
+#   ./scripts/sync.sh <plugin-pfad> <slug> <Prefix> [text-domain]
+#   ./scripts/sync.sh --check <plugin-pfad> <slug> <Prefix> [text-domain]
+#
+# Prefix (min. 4 Zeichen, z. B. BlockForge, SentryGate, ConsentGate) erzeugt:
+#   PHP-Klasse  {Prefix}_Admin_Ui
+#   JS-Global   {Prefix}AdminUi
+#   Dateiname   includes/class-{prefix-lower}-admin-ui.php
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -18,25 +23,37 @@ fi
 usage() {
 	cat <<'EOF'
 Nutzung:
-  scripts/sync.sh <plugin-pfad> <slug> <php-klasse> <js-global> [text-domain]
-  scripts/sync.sh --check <plugin-pfad> <slug> <php-klasse> <js-global> [text-domain]
+  scripts/sync.sh <plugin-pfad> <slug> <Prefix> [text-domain]
+  scripts/sync.sh --check <plugin-pfad> <slug> <Prefix> [text-domain]
+
+Prefix (Pflicht, min. 4 Zeichen, z. B. BlockForge / SentryGate / ConsentGate):
+  → PHP-Klasse  {Prefix}_Admin_Ui
+  → JS-Global   {Prefix}AdminUi
+  → Handles     {slug}-wt-admin (Styles/Scripts)
+  → Storage     {slug}_wt_{suffix} (Optionen/Transients; Legacy-Keys werden gelesen)
 
 Schreibt:
   <plugin>/assets/css/wt-admin.css
   <plugin>/assets/js/wt-admin.js
-  <plugin>/includes/class-<klasse>.php
+  <plugin>/includes/class-<prefix>-admin-ui.php
 
 Platzhalter:
   __SLUG__        CSS und PHP-Enqueue (bleibt in CSS/PHP), Fallback in JS
-  __PHP_CLASS__   PHP-Klassenname
-  __JS_GLOBAL__   window-Objekt in JS und wp_localize_script
+  __PREFIX__      Produkt-Prefix (Konstante PREFIX)
+  __PHP_CLASS__   PHP-Klassenname (abgeleitet)
+  __JS_GLOBAL__   window-Objekt in JS und wp_localize_script (abgeleitet)
   __TEXT_DOMAIN__ Gettext-Domain (optional, Standard = Slug)
 
 Ohne text-domain wird der Slug verwendet.
+
+Beispiele:
+  ./scripts/sync.sh ../blockforge blockforge BlockForge wiedenroth-technologies-blockforge
+  ./scripts/sync.sh ../sentrygate sentrygate SentryGate wiedenroth-technologies-sentrygate
+  ./scripts/sync.sh ../consentgate consentgate ConsentGate wiedenroth-technologies-consentgate
 EOF
 }
 
-if [[ $# -lt 4 ]]; then
+if [[ $# -lt 3 ]]; then
 	usage >&2
 	exit 2
 fi
@@ -47,9 +64,18 @@ if [[ ! -d "$1" ]]; then
 fi
 PLUGIN_PATH="$(cd "$1" && pwd)"
 SLUG="$2"
-PHP_CLASS="$3"
-JS_GLOBAL="$4"
-TEXT_DOMAIN="${5:-$SLUG}"
+PREFIX="$3"
+TEXT_DOMAIN="${4:-$SLUG}"
+
+# Prefix: Buchstabe + alphanumerisch, mindestens 4 Zeichen (WP.org).
+if ! [[ "$PREFIX" =~ ^[A-Za-z][A-Za-z0-9]{3,}$ ]]; then
+	echo "Fehler: Prefix muss mit einem Buchstaben beginnen und mindestens 4 alphanumerische Zeichen haben (z. B. BlockForge)." >&2
+	exit 2
+fi
+
+# Abgeleitete Identifier.
+PHP_CLASS="${PREFIX}_Admin_Ui"
+JS_GLOBAL="${PREFIX}AdminUi"
 
 for f in wt-admin.css wt-admin.js class-admin-ui.php.tpl; do
 	if [[ ! -f "$SRC/$f" ]]; then
@@ -58,20 +84,21 @@ for f in wt-admin.css wt-admin.js class-admin-ui.php.tpl; do
 	fi
 done
 
-# Dateiname aus Klassenname: SentryGate_Admin_Ui -> class-sentrygate-admin-ui.php
+# Dateiname aus Klassenname: BlockForge_Admin_Ui -> class-blockforge-admin-ui.php
 PHP_BASENAME="$(printf '%s' "$PHP_CLASS" | tr '[:upper:]' '[:lower:]' | tr '_' '-')"
 PHP_REL="includes/class-${PHP_BASENAME}.php"
 CSS_REL="assets/css/wt-admin.css"
 JS_REL="assets/js/wt-admin.js"
+LEGACY_PHP_REL="includes/class-wt-admin-ui.php"
 
 # Ersetzung über Python (sicher bei Sonderzeichen in Platzhalterwerten).
 # CSS: __SLUG__ bleibt (Enqueue).
 # JS: __JS_GLOBAL__, __SLUG__ (Fallback-Slug).
-# PHP: __PHP_CLASS__, __JS_GLOBAL__, __TEXT_DOMAIN__; __SLUG__ bleibt für str_replace am CSS.
+# PHP: __PREFIX__, __PHP_CLASS__, __JS_GLOBAL__, __TEXT_DOMAIN__; __SLUG__ bleibt für str_replace am CSS.
 render_file() {
 	local infile="$1"
 	local mode="$2" # js|php
-	SLUG="$SLUG" PHP_CLASS="$PHP_CLASS" JS_GLOBAL="$JS_GLOBAL" TEXT_DOMAIN="$TEXT_DOMAIN" MODE="$mode" \
+	SLUG="$SLUG" PREFIX="$PREFIX" PHP_CLASS="$PHP_CLASS" JS_GLOBAL="$JS_GLOBAL" TEXT_DOMAIN="$TEXT_DOMAIN" MODE="$mode" \
 	python3 - "$infile" <<'PY'
 import os, sys
 text = open(sys.argv[1], encoding="utf-8").read()
@@ -83,6 +110,7 @@ if mode == "js":
     }
 else:
     repl = {
+        "__PREFIX__": os.environ["PREFIX"],
         "__PHP_CLASS__": os.environ["PHP_CLASS"],
         "__JS_GLOBAL__": os.environ["JS_GLOBAL"],
         "__TEXT_DOMAIN__": os.environ["TEXT_DOMAIN"],
@@ -133,6 +161,10 @@ if [[ "$CHECK" -eq 1 ]]; then
 	diff_one "$CSS_REL" || status=1
 	diff_one "$JS_REL" || status=1
 	diff_one "$PHP_REL" || status=1
+	if [[ -f "$PLUGIN_PATH/$LEGACY_PHP_REL" && "$PHP_REL" != "$LEGACY_PHP_REL" ]]; then
+		echo "HINWEIS: Legacy-Datei $LEGACY_PHP_REL noch vorhanden – nach Umstellung auf $PHP_REL entfernen und Requires anpassen."
+		status=1
+	fi
 	if [[ "$status" -eq 0 ]]; then
 		echo "Check bestanden (Kit ${VERSION})."
 	else
@@ -146,8 +178,15 @@ cp "$tmpdir/$CSS_REL" "$PLUGIN_PATH/$CSS_REL"
 cp "$tmpdir/$JS_REL" "$PLUGIN_PATH/$JS_REL"
 cp "$tmpdir/$PHP_REL" "$PLUGIN_PATH/$PHP_REL"
 
+# Legacy shared class file from kit < 1.3.0 (Wt_Admin_Ui).
+if [[ -f "$PLUGIN_PATH/$LEGACY_PHP_REL" && "$PHP_REL" != "$LEGACY_PHP_REL" ]]; then
+	rm -f "$PLUGIN_PATH/$LEGACY_PHP_REL"
+	echo "  entfernt: ${LEGACY_PHP_REL} (Legacy)"
+fi
+
 echo "Kit ${VERSION} nach ${PLUGIN_PATH} geschrieben:"
 echo "  ${CSS_REL}"
 echo "  ${JS_REL}"
 echo "  ${PHP_REL}"
-echo "  slug=${SLUG} class=${PHP_CLASS} js=${JS_GLOBAL} domain=${TEXT_DOMAIN}"
+echo "  slug=${SLUG} prefix=${PREFIX} class=${PHP_CLASS} js=${JS_GLOBAL} domain=${TEXT_DOMAIN}"
+echo "Hinweis: Plugin-Code von Wt_Admin_Ui / WtAdminUi auf ${PHP_CLASS} / ${JS_GLOBAL} umstellen und require-Pfad anpassen."
