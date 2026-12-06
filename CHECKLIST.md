@@ -55,11 +55,15 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 - [ ] Leerzustand über `empty_state` in `table-wrap`.
 - [ ] Pagination nutzt die Kit-Klassen.
 
-## Clean
+## Clean / WP.org
 
 - [ ] Keine Popups, Modals oder Upsell-Banner im Admin.
 - [ ] Keine Dashboard-Widgets aus dem Kit.
 - [ ] Funktionale Bestätigungsdialoge nach Klick sind erlaubt.
+- [ ] Assets und Inbox nur auf eigenen Plugin-Screens (`register_page_hook`).
+- [ ] Core-Update-Nags und Error-Notices bleiben sichtbar (nicht verstecken, nicht in Inbox).
+- [ ] Kein dangling `ob_start`; Notice-Inbox ist JS-only.
+- [ ] CSS unter `{slug}-wt-*` / `body.{slug}-wt-screen` gescoped.
 
 ## Rundungen
 
@@ -75,5 +79,7 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 ## Sync
 
 - [ ] `KIT_VERSION` und Changelog stimmen.
+- [ ] Sync mit Prefix: `./scripts/sync.sh <plugin> <slug> <Prefix> [text-domain]`.
 - [ ] `./scripts/sync.sh --check …` ist grün für das Plugin.
-- [ ] PHP-Helfer, JS-Global und Slug passen zum Plugin.
+- [ ] Klasse `{Prefix}_Admin_Ui`, JS-Global `{Prefix}AdminUi`, kein Legacy `Wt_Admin_Ui` / `class-wt-admin-ui.php`.
+- [ ] Plugin-Requires und Instantiierungen auf den neuen Klassennamen umgestellt.

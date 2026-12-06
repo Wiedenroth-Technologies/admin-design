@@ -6,7 +6,7 @@ Jedes Plugin erhält eine eigene Kopie von CSS, JS und PHP-Helfer. Es gibt keine
 
 ## Version
 
-Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.2`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
+Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.3.0`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
 
 ## Inhalt
 
@@ -20,36 +20,63 @@ Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.2.2`). Bei sichtbaren De
 | `docs/demo.html` | Visuelle Demo (Toolbar/Suche, Tabelle, Notice, Promo, Savebar) |
 | `docs/demo-wt-admin.css` | Gerenderte Demo-CSS (`__SLUG__` = `demo`) |
 
-## Platzhalter
+## Platzhalter und Prefix
 
-| Platzhalter | Bedeutung | Beispiel |
+Jedes Plugin liefert beim Sync einen eigenen **Prefix** (mindestens 4 Zeichen, z. B. `BlockForge`). Daraus entstehen Klassen-, Global- und Dateinamen:
+
+| Eingabe / Platzhalter | Bedeutung | Beispiel (BlockForge) |
 | --- | --- | --- |
-| `__SLUG__` | CSS-Präfix (bleibt in CSS/PHP, Ersatz beim Enqueue); Fallback-Slug in JS | `consentgate` |
-| `__PHP_CLASS__` | Klassenname des PHP-Helfers | `ConsentGate_Admin_Ui` |
-| `__JS_GLOBAL__` | `window`-Objekt für `wp_localize_script` | `consentgateAdminUi` |
-| `__TEXT_DOMAIN__` | Text domain (optional, Standard = Slug) | `wiedenroth-technologies-consentgate` |
+| `<slug>` / `__SLUG__` | CSS-Präfix, Handles, Storage-Keys | `blockforge` |
+| `<Prefix>` / `__PREFIX__` | Produkt-Prefix (Konstante `PREFIX`) | `BlockForge` |
+| `__PHP_CLASS__` | abgeleitet: `{Prefix}_Admin_Ui` | `BlockForge_Admin_Ui` |
+| `__JS_GLOBAL__` | abgeleitet: `{Prefix}AdminUi` | `BlockForgeAdminUi` |
+| `__TEXT_DOMAIN__` | Text domain (optional, Standard = Slug) | `wiedenroth-technologies-blockforge` |
+
+Weitere abgeleitete Identifier:
+
+- Script-/Style-Handle: `{slug}-wt-admin`
+- Optionen/Transients: `{slug}_wt_{suffix}` (Legacy-Keys `wt_admin_*` / `wt_*` werden gelesen und migriert)
+- Menü-Separator: `separator-wiedenroth` (erkennt noch Legacy `separator-wt`)
 
 ## Sync
 
 ```bash
 # Kit in ein Plugin schreiben
-./scripts/sync.sh /pfad/zum/plugin <slug> <PhpKlasse> <JsGlobal> [text-domain]
+./scripts/sync.sh <plugin-pfad> <slug> <Prefix> [text-domain]
 
 # Abweichungen prüfen (Exit 0 = identisch)
-./scripts/sync.sh --check /pfad/zum/plugin <slug> <PhpKlasse> <JsGlobal> [text-domain]
+./scripts/sync.sh --check <plugin-pfad> <slug> <Prefix> [text-domain]
 ```
 
-Beispiel ConsentGate:
+Beispiele:
 
 ```bash
-./scripts/sync.sh ../consentgate consentgate ConsentGate_Admin_Ui consentgateAdminUi wiedenroth-technologies-consentgate
+./scripts/sync.sh ../blockforge blockforge BlockForge wiedenroth-technologies-blockforge
+./scripts/sync.sh ../sentrygate sentrygate SentryGate wiedenroth-technologies-sentrygate
+./scripts/sync.sh ../consentgate consentgate ConsentGate wiedenroth-technologies-consentgate
 ```
 
 Geschrieben werden:
 
 - `assets/css/wt-admin.css`
 - `assets/js/wt-admin.js`
-- `includes/class-<kleingeschriebene-klasse>.php`
+- `includes/class-<prefix>-admin-ui.php` (z. B. `class-blockforge-admin-ui.php`)
+
+Legacy `includes/class-wt-admin-ui.php` (`Wt_Admin_Ui`) wird beim Sync entfernt.
+
+### Was Plugins nach dem Sync anpassen müssen
+
+1. `require`/`include` auf den neuen Dateinamen umstellen.
+2. Alle Referenzen `Wt_Admin_Ui` → `{Prefix}_Admin_Ui` (z. B. `BlockForge_Admin_Ui`).
+3. Sync-Aufrufe auf die neue Signatur `<slug> <Prefix> [text-domain]` umstellen (nicht mehr Klasse/JS-Global einzeln übergeben).
+4. JS liest automatisch `window.{Prefix}AdminUi` (via `wp_localize_script`); kein manueller Global-Name nötig.
+
+## WP.org / Admin-Verhalten
+
+- Assets und Notice-Inbox nur auf registrierten Plugin-Screens (`register_page_hook` + `is_own_screen`).
+- Kein PHP-`ob_start` für Notices; Inbox sammelt Drittanbieter-Hinweise per JS.
+- Core-Update-Nags und Error-Notices werden weder versteckt noch in die Inbox verschoben.
+- CSS ist unter `{slug}-wt-*` bzw. `body.{slug}-wt-screen` gescoped.
 
 ## Markup-Verträge
 
@@ -152,5 +179,6 @@ Werte: Zellen-Padding `12px 16px`, Kopf gleiche Padding-Werte, `vertical-align: 
 5. Suchfelder und Filterzeilen immer `wt-toolbar`/`wt-search`, ein Feldformat (36px, 8px Radius).
 6. Clean: keine Upsell-Popups; funktionale Bestätigungen nach Klick erlaubt.
 7. Header-Logo 50×50px nur im Kit.
+8. Prefix pro Plugin; Assets und Notice-Inbox nur auf eigenen Screens.
 
 Details: `CHECKLIST.md`.
