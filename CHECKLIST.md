@@ -65,6 +65,13 @@ Vor Release oder nach Sync gegen diese Liste prüfen.
 - [ ] Kein dangling `ob_start`; Notice-Inbox ist JS-only.
 - [ ] CSS unter `{slug}-wt-*` / `body.{slug}-wt-screen` gescoped.
 
+## Kennzahlen-Kacheln
+
+- [ ] Stats sind einzelne weiße Karten (`var(--wt-surface)`, 1px `var(--wt-border)`, Radius 16px), kein gemeinsamer Rahmen und keine Trennlinien.
+- [ ] Symbolfläche 42×42px, Radius 10px; Beschriftung steht über der Zahl.
+- [ ] Ergebnis-Kacheln ohne farbige Flächen; Farbe nur an Icon/Wert, nicht am Kachel-Hintergrund.
+- [ ] Spaltenzahl bleibt plugin-eigen (Kit-Default darf überschrieben werden).
+
 ## Rundungen
 
 - [ ] Verschachtelte Rundungen konzentrisch (außen = innen + Abstand + Border).

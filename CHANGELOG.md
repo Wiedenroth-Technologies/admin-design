@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+- Kennzahlen-Kacheln als Standard: einzelne weiße Karten (`var(--wt-surface)`, 1px `var(--wt-border)`, Radius 16px), Flex-Zeile mit 42px-Symbol, Beschriftung über der Zahl
+- Stats-Raster ohne gemeinsamen Rahmen und ohne Trennlinien; Spaltenzahl bleibt überschreibbar (Default 3)
+- Ergebnis-Kacheln (z. B. Integrität) ohne farbige Flächen; Wertfarbe `var(--wt-primary)`
+
 ## 1.3.0
 
 - Plugin-spezifische Prefixes beim Sync: `Prefix` → `{Prefix}_Admin_Ui` / `{Prefix}AdminUi` (WP.org Unique-Prefix)

@@ -6,7 +6,7 @@ Jedes Plugin erhält eine eigene Kopie von CSS, JS und PHP-Helfer. Es gibt keine
 
 ## Version
 
-Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.3.0`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
+Aktuelle Kit-Version steht in `KIT_VERSION` (derzeit `1.3.1`). Bei sichtbaren Design- oder API-Änderungen die Version erhöhen und `CHANGELOG.md` pflegen.
 
 ## Inhalt
 
@@ -169,6 +169,9 @@ Referenz: SentryGate „Sicherheitsstatus“. Flush in `card--flush`, kompakt.
 
 Werte: Zellen-Padding `12px 16px`, Kopf gleiche Padding-Werte, `vertical-align: middle`, Zeilentrennlinien 1px, letzte Zeile ohne Linie. Demo: `docs/demo.html`.
 
+### Kennzahlen (`wt-stats`)
+
+Einzelne weiße Kacheln (kein gemeinsamer Rahmen, keine Trennlinien): Symbol links (42×42px), Beschriftung über der Zahl. Spaltenzahl setzt das Plugin; Kit-Default ist 3. Ergebnis-Kacheln bleiben weiß (`var(--wt-surface)`), ohne farbige Flächen.
 
 ## Kernregeln (kurz)
 
@@ -177,8 +180,9 @@ Werte: Zellen-Padding `12px 16px`, Kopf gleiche Padding-Werte, `vertical-align: 
 3. Notices neutral; Scanner-Promo ist neutrale Karte, nur Icon und Button orange.
 4. Eine Tabellenvariante mit Pills und gleicher Innenabstand.
 5. Suchfelder und Filterzeilen immer `wt-toolbar`/`wt-search`, ein Feldformat (36px, 8px Radius).
-6. Clean: keine Upsell-Popups; funktionale Bestätigungen nach Klick erlaubt.
-7. Header-Logo 50×50px nur im Kit.
-8. Prefix pro Plugin; Assets und Notice-Inbox nur auf eigenen Screens.
+6. Kennzahlen als einzelne weiße Kacheln; Spaltenzahl plugin-eigen; keine farbigen Ergebnisflächen.
+7. Clean: keine Upsell-Popups; funktionale Bestätigungen nach Klick erlaubt.
+8. Header-Logo 50×50px nur im Kit.
+9. Prefix pro Plugin; Assets und Notice-Inbox nur auf eigenen Screens.
 
 Details: `CHECKLIST.md`.
